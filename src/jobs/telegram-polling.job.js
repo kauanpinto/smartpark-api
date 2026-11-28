@@ -14,8 +14,11 @@ async function getUpdates(offset) {
   });
 
   if (!response.data?.ok) {
-    console.error('[telegram.getUpdates]', response.data?.description);
-    return [];
+    const error = new Error(response.data?.description ?? 'getUpdates failed');
+
+    error.status = response.status;
+
+    throw error;
   }
 
   return response.data.result ?? [];
@@ -37,12 +40,19 @@ export async function startTelegramPolling() {
       const updates = await getUpdates(offset);
 
       for (const update of updates) {
-        await telegramService.handleUpdate(update);
         offset = update.update_id + 1;
+
+        await telegramService.handleUpdate(update);
       }
     } catch (error) {
-      console.error('[telegram.polling]', error.message);
-      await sleep(5000);
+      console.error('[telegram.polling]', error.status ?? '', error.message);
+
+      if (error.status === 401) {
+        console.error('[telegram] token inválido, polling desligado');
+        return;
+      }
+
+      await sleep(error.status === 409 ? 30000 : 5000);
     }
   }
 }
