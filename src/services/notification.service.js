@@ -80,9 +80,9 @@ async function notify({ key, userId, type, text }) {
 
   await notificationRepository.update(key, {
     status: 'PENDING_RETRY',
-    attemps: 1,
+    attempts: 1,
     last_error: result.error ?? 'unknown',
-    next_attemp_at: new Date(Date.now() + 30000),
+    next_attempt_at: new Date(Date.now() + 30000),
   });
 }
 
@@ -118,9 +118,9 @@ async function alertOps(key, text) {
 
   await notificationRepository.update(key, {
     status: 'PENDING_RETRY',
-    attemps: 1,
+    attempts: 1,
     last_error: result.error ?? 'unknown',
-    next_attemp_at: new Date(Date.now() + 30000),
+    next_attempt_at: new Date(Date.now() + 30000),
   });
 }
 
