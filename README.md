@@ -147,7 +147,7 @@ Modelo de dados, índices e rules: [docs/firestore.md](docs/firestore.md).
 
 ## Deploy
 
-> A API ainda não está publicada. Em desenvolvimento, use um túnel HTTPS para o webhook do MP e para o ESP32.
+A API esta publicada em https://smartpark-api-x974.onrender.com
 
 Para produção:
 
