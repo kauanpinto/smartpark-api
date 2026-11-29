@@ -22,11 +22,3 @@ function shutdown(signal) {
 
 process.on('SIGTERM', () => shutdown('SIGTERM'));
 process.on('SIGINT', () => shutdown('SIGINT'));
-process.on('unhandledRejection', (reason) => {
-  console.error('[unhandledRejection]', reason);
-});
-
-process.on('uncaughtException', (error) => {
-  console.error('[uncaughtException]', error);
-  process.exit(1);
-});
