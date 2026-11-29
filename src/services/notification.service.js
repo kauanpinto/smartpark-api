@@ -12,28 +12,28 @@ const dateFormatter = new Intl.DateTimeFormat('pt-BR', {
 
 function buildConfirmationText(reservation, lotName, spaceLabel) {
   return `
-    Reserva confirmada!
+  Reserva confirmada!
 
-    Código: ${reservation.id}
-    Local: ${lotName}
-    Vaga: ${spaceLabel}
-    Período: ${dateFormatter.format(reservation.arrival_expected)} - ${dateFormatter.format(reservation.departure_expected)}
-    Pagamento: Aprovado
+  Código: ${reservation.id}
+  Local: ${lotName}
+  Vaga: ${spaceLabel}
+  Período: ${dateFormatter.format(reservation.arrival_expected)} - ${dateFormatter.format(reservation.departure_expected)}
+  Pagamento: Aprovado
   `;
 }
 
 function buildTicketText(ticket, lotName, spaceLabel) {
   let text = `
-    SmartPark — Comprovante
+  SmartPark — Comprovante
 
-    Ticket: BA-${ticket.id}
-    Estacionamento: ${lotName}
-    Vaga: ${spaceLabel}
-    Chegada: ${dateFormatter.format(ticket.arrival_real)}
-    Saída: ${dateFormatter.format(ticket.departure_real)}
-    Duração: ${ticket.duration_minutes} min
-    Valor final: ${(ticket.final_amount_cents / 100).toLocaleString('pt-BR', { minimumFractionDigits: 2, style: 'currency', currency: 'BRL' })}
-    Pagamento: Aprovado
+  Ticket: BA-${ticket.id}
+  Estacionamento: ${lotName}
+  Vaga: ${spaceLabel}
+  Chegada: ${dateFormatter.format(ticket.arrival_real)}
+  Saída: ${dateFormatter.format(ticket.departure_real)}
+  Duração: ${ticket.duration_minutes} min
+  Valor final: ${(ticket.final_amount_cents / 100).toLocaleString('pt-BR', { minimumFractionDigits: 2, style: 'currency', currency: 'BRL' })}
+  Pagamento: Aprovado
   `;
 
   if (ticket.extra_amount_cents > 0) {
