@@ -10,8 +10,8 @@
     "start": "node src/server.js",
     "seed": "node --env-file=.env scripts/seed.js",
     "set-admin": "node --env-file=.env scripts/set-admin.js",
-    "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format": "prettier --write src scripts",
+    "format:check": "prettier --check src scripts"
   },
   "keywords": [],
   "author": "",
