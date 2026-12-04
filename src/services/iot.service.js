@@ -141,7 +141,7 @@ async function requestAccess(device, input) {
     });
 
     await ticketRepository.create(tx, reservation.id, {
-      ticket_id: `BA-${reservation.id}`,
+      ticket_id: `FSA-${reservation.id}`,
       reservation_id: reservation.id,
       arrival_real: reservation.arrival_real,
       departure_real: departureReal,
