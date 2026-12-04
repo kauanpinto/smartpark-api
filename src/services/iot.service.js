@@ -172,23 +172,23 @@ async function requestAccess(device, input) {
       allowed: true,
       code: 'OK',
       ticket: {
-        reservationId: reservation.id,
-        duration: durationMinutes,
-        finalAmount: reservation.price_estimate_cents,
-        extra: extra.extra_amount_cents,
-        arrivalReal: reservation.arrival_real,
-        departureReal,
+        id: reservation.id,
+        arrival_real: reservation.arrival_real,
+        departure_real: departureReal,
+        duration_minutes: durationMinutes,
+        final_amount_cents: reservation.price_estimate_cents,
+        extra_amount_cents: extra.extra_amount_cents,
       },
     };
   });
 
   if (result.ticket) {
     try {
-      const reservation = await reservationRepository.findById(result.ticket.reservationId);
+      const reservation = await reservationRepository.findById(result.ticket.id);
       const lot = await parkingLotRepository.findById(reservation.parking_lot_id);
 
       await notificationService.notify({
-        key: `${result.ticket.reservationId}_TICKET_FINAL`,
+        key: `${result.ticket.id}_TICKET_FINAL`,
         userId: reservation.user_id,
         type: 'TICKET_FINAL',
         text: notificationService.buildTicketText(result.ticket, lot.name, reservation.space_id),

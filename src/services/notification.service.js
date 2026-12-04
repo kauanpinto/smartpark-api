@@ -59,8 +59,8 @@ async function notify({ key, userId, type, text }) {
     attempts: 0,
     last_error: null,
     payload: text,
-    create_at: new Date(),
-    next_attemp_at: null,
+    created_at: new Date(),
+    next_attempt_at: null,
   };
   const created = await notificationRepository.createIfAbsent(key, notificationData);
 
